@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Social Focus</title>
+  <style>
+    :root {
+      --sf-primary: #2563eb;
+      --sf-bg: #ffffff;
+      --sf-text: #1f2937;
+      --sf-muted: #6b7280;
+      --sf-border: #e5e7eb;
+    }
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--sf-text);
+      background: var(--sf-bg);
+    }
+    h1 {
+      font-size: 16px;
+      margin: 0 0 4px;
+    }
+    h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--sf-muted);
+      margin: 16px 0 8px;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: var(--sf-muted);
+      margin: 0 0 12px;
+    }
+    .site-row {
+      border: 1px solid var(--sf-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .site-row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .site-row details {
+      margin-top: 6px;
+      margin-left: 24px;
+    }
+    .site-row summary {
+      font-size: 12px;
+      color: var(--sf-muted);
+      cursor: pointer;
+    }
+    .site-row ul {
+      margin: 6px 0 0;
+      padding-left: 16px;
+      font-size: 11px;
+    }
+    .site-row code {
+      background: #f3f4f6;
+      padding: 1px 4px;
+      border-radius: 4px;
+      word-break: break-all;
+    }
+    #focusStats {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    #hiddenCount {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--sf-primary);
+    }
+    #hiddenList {
+      max-height: 160px;
+      overflow-y: auto;
+      font-size: 11px;
+      border: 1px solid var(--sf-border);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+    #hiddenList .log-row {
+      padding: 4px 0;
+      border-bottom: 1px solid var(--sf-border);
+    }
+    #hiddenList .log-row:last-child {
+      border-bottom: none;
+    }
+    #hiddenList .empty {
+      color: var(--sf-muted);
+      text-align: center;
+      padding: 8px 0;
+    }
+    button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      border: 1px solid var(--sf-border);
+      border-radius: 6px;
+      background: #f9fafb;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+  <h1>Social Focus</h1>
+  <p class="subtitle">Hides Stories/Reels/Shorts/Trending modules to help you stay focused.</p>
+
+  <h2>Focus Sites</h2>
+  <div id="siteList"></div>
+
+  <h2>Focus Log</h2>
+  <div id="focusStats">
+    <span>Elements hidden</span>
+    <span id="hiddenCount">0</span>
+  </div>
+  <div id="hiddenList"></div>
+  <button id="clearLogBtn" type="button">Clear Log</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

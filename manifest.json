@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Social Focus",
+  "version": "1.0",
+  "description": "Hides Stories, Reels, Shorts, and Trending/Explore modules on Facebook, YouTube, Instagram, and X/Twitter to reduce distraction. No AI, no tracking, purely local CSS/DOM rules.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": [
+    "*://*.facebook.com/*",
+    "*://*.youtube.com/*",
+    "*://*.instagram.com/*",
+    "*://*.x.com/*",
+    "*://*.twitter.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}
