@@ -57,8 +57,13 @@ a site checkbox in the popup writes `siteConfigs`, which `background.js` observe
 reacts to by re-syncing registered content scripts.
 
 **`popup.js`** renders two independent UI sections purely from storage reads/writes:
-the per-site enable checkboxes (with a `<details>` showing that site's selectors) and
-the focus log (hidden count + recent removal entries, with a clear button).
+the per-site enable checkboxes (with a `<details>` listing friendly module names for
+that site's selectors, e.g. "Stories"/"Reels"/"Shorts"/"Trending") and the focus log
+(hidden count + recent removal entries, each showing a friendly name rather than the
+raw selector). `popup.js` maps raw CSS selectors to these names via its own
+`FRIENDLY_NAMES` lookup table plus a keyword-based `getFriendlyName()` fallback — a
+**third** place (alongside `lib/siteConfigs.js` and `content.js`) that needs a new
+entry when a selector is added, or new selectors will just show as "Hidden Element".
 
 ## Adding a new supported site
 
@@ -66,3 +71,6 @@ the focus log (hidden count + recent removal entries, with a clear button).
    `enabled: true`, `label`).
 2. Add the matching entry (domains + selectors only) to `SITE_CONFIGS` in `content.js`.
 3. Add the site's host permission pattern to `host_permissions` in `manifest.json`.
+4. Add each new selector to `FRIENDLY_NAMES` in `popup.js` (or confirm
+   `getFriendlyName()`'s keyword fallback maps it sensibly) so the popup shows a real
+   module name instead of "Hidden Element".

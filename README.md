@@ -21,9 +21,11 @@ tracking, purely local CSS/DOM rules — no build step, no bundler, no external 
 Click the extension icon to open the popup:
 
 - **Focus Sites** — toggle which sites the hiding rules are active on. Expand
-  "Selectors" under a site to see exactly which CSS selectors it targets.
+  "Modules hidden" under a site to see friendly module names (e.g. "Stories",
+  "Reels", "Shorts", "Trending") for what it targets.
 - **Focus Log** — shows a running count of hidden elements and a log of recent
-  removals (timestamp, domain, selector, count). Use **Clear Log** to reset it.
+  removals (timestamp, domain, friendly module name, count). Use **Clear Log** to
+  reset it.
 
 ## Privacy Policy
 
@@ -111,8 +113,13 @@ in `background.js` and `popup.js` — e.g. toggling a site checkbox in the popup
 content scripts.
 
 **`popup.js`** renders two independent UI sections purely from storage reads/writes:
-the per-site enable checkboxes (with a `<details>` showing that site's selectors) and
-the focus log (hidden count + recent removal entries, with a clear button).
+the per-site enable checkboxes (with a `<details>` listing friendly module names for
+that site's selectors, e.g. "Stories"/"Reels"/"Shorts"/"Trending") and the focus log
+(hidden count + recent removal entries, each showing a friendly name rather than the
+raw selector). `popup.js` maps raw CSS selectors to these names via its own
+`FRIENDLY_NAMES` lookup table plus a keyword-based `getFriendlyName()` fallback — a
+**third** place (alongside `lib/siteConfigs.js` and `content.js`) that needs a new
+entry when a selector is added, or new selectors will just show as "Hidden Element".
 
 ## Adding a new supported site
 
@@ -120,3 +127,6 @@ the focus log (hidden count + recent removal entries, with a clear button).
    `enabled: true`, `label`).
 2. Add the matching entry (domains + selectors only) to `SITE_CONFIGS` in `content.js`.
 3. Add the site's host permission pattern to `host_permissions` in `manifest.json`.
+4. Add each new selector to `FRIENDLY_NAMES` in `popup.js` (or confirm
+   `getFriendlyName()`'s keyword fallback maps it sensibly) so the popup shows a real
+   module name instead of "Hidden Element".
