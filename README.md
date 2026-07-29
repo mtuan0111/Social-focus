@@ -110,6 +110,10 @@ in `background.js` and `popup.js` — e.g. toggling a site checkbox in the popup
 `siteConfigs`, which `background.js` observes and reacts to by re-syncing registered
 content scripts.
 
+**`popup.js`** renders two independent UI sections purely from storage reads/writes:
+the per-site enable checkboxes (with a `<details>` showing that site's selectors) and
+the focus log (hidden count + recent removal entries, with a clear button).
+
 ## Adding a new supported site
 
 1. Add an entry to `DEFAULT_SITE_CONFIGS` in `lib/siteConfigs.js` (domains, selectors,
