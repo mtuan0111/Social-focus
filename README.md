@@ -25,6 +25,45 @@ Click the extension icon to open the popup:
 - **Focus Log** — shows a running count of hidden elements and a log of recent
   removals (timestamp, domain, selector, count). Use **Clear Log** to reset it.
 
+## Privacy Policy
+
+*Last updated: 2026-07-29*
+
+**Summary: This extension does not collect, transmit, or sell your data to us or any third party. It makes no network requests at all. Everything it stores stays in your browser's local storage, and none of it is page text or content you've read.**
+
+### What data is processed, and where
+
+- **No page text is ever read.** Unlike a content-classification tool, this extension never inspects the text/content of what you're reading. It only matches a fixed, hardcoded list of CSS selectors (things like `aria-label`, `data-testid`, and tag names authored in the extension's own source code) against the page's structure, on the small set of sites you've enabled, entirely inside your browser.
+- **No AI, no cloud calls, no fallback.** There is no LLM, no classification step, and no external API of any kind involved — the extension makes zero network requests. Matching and removal happen synchronously in the page via plain DOM APIs.
+- We (the extension's developer) do not run any server. There is no analytics, telemetry, crash reporting, or tracking of any kind built into the extension, and no data is ever sent to us or anyone else.
+
+### What's stored, and where
+
+Everything the extension keeps is stored in `chrome.storage.local` — your browser's local storage for this extension, on your device only:
+
+- **Your settings**: which of the 4 supported sites (Facebook, YouTube, Instagram, X/Twitter) are enabled (`siteConfigs`). The CSS selectors themselves live in source code, not storage, and aren't user-editable.
+- **Focus Log**: a running count of elements hidden (`hiddenCount`) and a capped (50-entry) log of recent removals (`hiddenLog`) — each entry is just a timestamp, the domain, which built-in selector matched, and how many elements it matched. No page text, titles, images, or other content is ever captured — only this structural metadata.
+
+None of this storage is synced to any account or server — it lives only in your local Chrome profile and is deleted if you remove the extension.
+
+### Permissions this extension requests, and why
+
+- **`storage`**: to save your site toggles and the Focus Log locally, as described above.
+- **`scripting`**: to inject the hiding script only into the specific sites listed below, and only while they're enabled.
+- **Host permissions on `facebook.com`, `youtube.com`, `instagram.com`, `x.com`, and `twitter.com` only** (not `<all_urls>`): the site list is fixed rather than user-extensible, so permissions are scoped to exactly those 5 domains and nothing else.
+
+There is no `activeTab` permission — there's no "add current tab" feature, since the site list isn't user-editable.
+
+### Your choices
+
+- You control which of the 4 supported sites the hiding rules run on via the popup's toggles.
+- You can clear the Focus Log at any time from the popup.
+- Uninstalling the extension removes all locally stored data along with it.
+
+### Changes to this policy
+
+If the data this extension processes or stores changes in a future version, this section will be updated to reflect it — check the "Last updated" date above.
+
 ## Development
 
 There is no build/lint/test tooling in this repo (no `package.json`, no bundler).

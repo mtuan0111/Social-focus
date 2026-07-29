@@ -5,92 +5,142 @@
   <title>Social Focus</title>
   <style>
     :root {
-      --sf-primary: #2563eb;
+      --sf-primary: #3b82f6;
       --sf-bg: #ffffff;
-      --sf-text: #1f2937;
-      --sf-muted: #6b7280;
-      --sf-border: #e5e7eb;
+      --sf-text: #334155;
+      --sf-muted: #94a3b8;
+      --sf-border: #f1f5f9;
+      --sf-radius: 12px;
     }
     body {
       width: 320px;
       margin: 0;
-      padding: 16px;
+      padding: 20px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--sf-text);
       background: var(--sf-bg);
     }
-    h1 {
-      font-size: 16px;
-      margin: 0 0 4px;
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
     }
-    h2 {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--sf-muted);
-      margin: 16px 0 8px;
+    .header img {
+      width: 28px;
+      height: 28px;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      color: #0f172a;
     }
     .subtitle {
+      font-size: 13px;
+      color: var(--sf-muted);
+      margin: 0 0 20px;
+      line-height: 1.4;
+    }
+    h2 {
       font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--sf-muted);
       margin: 0 0 12px;
     }
+    .section {
+      margin-bottom: 24px;
+    }
     .site-row {
+      background: #f8fafc;
       border: 1px solid var(--sf-border);
-      border-radius: 8px;
-      padding: 8px 10px;
+      border-radius: var(--sf-radius);
+      padding: 12px;
       margin-bottom: 8px;
+      transition: background 0.2s;
+    }
+    .site-row:hover {
+      background: #f1f5f9;
     }
     .site-row label {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-size: 14px;
       font-weight: 500;
       cursor: pointer;
+      color: #1e293b;
+    }
+    .site-row input[type="checkbox"] {
+      accent-color: var(--sf-primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
     }
     .site-row details {
-      margin-top: 6px;
-      margin-left: 24px;
+      margin-top: 8px;
+      margin-left: 26px;
     }
     .site-row summary {
       font-size: 12px;
       color: var(--sf-muted);
       cursor: pointer;
+      user-select: none;
     }
     .site-row ul {
-      margin: 6px 0 0;
+      margin: 8px 0 0;
       padding-left: 16px;
       font-size: 11px;
+      color: var(--sf-muted);
     }
     .site-row code {
-      background: #f3f4f6;
-      padding: 1px 4px;
+      background: #e2e8f0;
+      padding: 2px 4px;
       border-radius: 4px;
       word-break: break-all;
+      color: #475569;
     }
     #focusStats {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      background: #eff6ff;
+      border-radius: var(--sf-radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    #focusStats span:first-child {
+      font-size: 13px;
+      font-weight: 500;
+      color: #1e40af;
     }
     #hiddenCount {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--sf-primary);
     }
     #hiddenList {
-      max-height: 160px;
+      max-height: 140px;
       overflow-y: auto;
       font-size: 11px;
       border: 1px solid var(--sf-border);
-      border-radius: 8px;
-      padding: 6px 8px;
+      border-radius: var(--sf-radius);
+      padding: 8px;
+      background: #f8fafc;
+    }
+    #hiddenList::-webkit-scrollbar {
+      width: 6px;
+    }
+    #hiddenList::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 10px;
     }
     #hiddenList .log-row {
-      padding: 4px 0;
+      padding: 6px 4px;
       border-bottom: 1px solid var(--sf-border);
+      color: #64748b;
     }
     #hiddenList .log-row:last-child {
       border-bottom: none;
@@ -98,37 +148,68 @@
     #hiddenList .empty {
       color: var(--sf-muted);
       text-align: center;
-      padding: 8px 0;
+      padding: 12px 0;
     }
     button {
       width: 100%;
-      margin-top: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
+      margin-top: 12px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #475569;
       border: 1px solid var(--sf-border);
-      border-radius: 6px;
-      background: #f9fafb;
+      border-radius: var(--sf-radius);
+      background: #f8fafc;
       cursor: pointer;
+      transition: all 0.2s;
     }
     button:hover {
-      background: #f3f4f6;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .privacy-notice {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--sf-border);
+      font-size: 11px;
+      color: var(--sf-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+    .privacy-notice span {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 500;
+      color: #64748b;
     }
   </style>
 </head>
 <body>
-  <h1>Social Focus</h1>
-  <p class="subtitle">Hides Stories/Reels/Shorts/Trending modules to help you stay focused.</p>
-
-  <h2>Focus Sites</h2>
-  <div id="siteList"></div>
-
-  <h2>Focus Log</h2>
-  <div id="focusStats">
-    <span>Elements hidden</span>
-    <span id="hiddenCount">0</span>
+  <div class="header">
+    <img src="assets/app-icon.png" alt="Social Focus Icon" />
+    <h1>Social Focus</h1>
   </div>
-  <div id="hiddenList"></div>
-  <button id="clearLogBtn" type="button">Clear Log</button>
+  <p class="subtitle">Hides Stories, Reels, Shorts, and Trending modules to help you stay focused.</p>
+
+  <div class="section">
+    <h2>Focus Sites</h2>
+    <div id="siteList"></div>
+  </div>
+
+  <div class="section">
+    <h2>Focus Log</h2>
+    <div id="focusStats">
+      <span>Elements hidden</span>
+      <span id="hiddenCount">0</span>
+    </div>
+    <div id="hiddenList"></div>
+    <button id="clearLogBtn" type="button">Clear Log</button>
+  </div>
+
+  <div class="privacy-notice">
+    <span>🔒 Privacy First</span>
+    This extension runs entirely locally on your device. We do not track, collect, or transmit any of your personal data or browsing history.
+  </div>
 
   <script src="popup.js"></script>
 </body>

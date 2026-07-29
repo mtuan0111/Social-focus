@@ -11,8 +11,20 @@
     "*://*.x.com/*",
     "*://*.twitter.com/*"
   ],
+  "icons": {
+    "16": "assets/app-icon.png",
+    "32": "assets/app-icon.png",
+    "48": "assets/app-icon.png",
+    "128": "assets/app-icon.png"
+  },
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/app-icon.png",
+      "32": "assets/app-icon.png",
+      "48": "assets/app-icon.png",
+      "128": "assets/app-icon.png"
+    }
   },
   "background": {
     "service_worker": "background.js",

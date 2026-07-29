@@ -12,6 +12,8 @@ if (chrome.runtime?.id) {
         "*[aria-label='stories tray']",
         "*[aria-label='Reels']",
         "*[data-pagelet='Stories']",
+        "li:has(a[href*='/reel/'])",
+        "a[href*='/reel/']",
       ],
     },
     youtube: {
