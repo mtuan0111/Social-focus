@@ -1,3 +1,32 @@
+const FRIENDLY_NAMES = {
+  "*[aria-label='stories tray']": "Stories",
+  "*[aria-label='Reels']": "Reels",
+  "*[data-pagelet='Stories']": "Stories",
+  "li:has(a[href*='/reel/'])": "Reels",
+  "a[href*='/reel/']": "Reels",
+  "ytd-rich-shelf-renderer[is-shorts]": "Shorts",
+  "ytd-reel-shelf-renderer": "Shorts",
+  'ytd-guide-entry-renderer:has(a[title="Shorts"])': "Shorts",
+  'ytd-mini-guide-entry-renderer:has(a[title="Shorts"])': "Shorts",
+  "*[aria-label='Shorts']": "Shorts",
+  "*[title='Shorts']": "Shorts",
+  'div[role="button"][aria-label*="Reels"]': "Reels",
+  'a[href="/explore/"]': "Explore",
+  'a[href*="/reels/"]': "Reels",
+  '[data-testid="trends"]': "Trends",
+  '[aria-label$="Trending now"]': "Trending"
+};
+
+function getFriendlyName(selector) {
+  if (FRIENDLY_NAMES[selector]) return FRIENDLY_NAMES[selector];
+  const s = selector.toLowerCase();
+  if (s.includes('stor')) return 'Stories';
+  if (s.includes('short') || selector.includes('ytd')) return 'Shorts';
+  if (s.includes('reel')) return 'Reels';
+  if (s.includes('trend') || s.includes('explore')) return 'Trending';
+  return 'Hidden Element';
+}
+
 function renderSiteList(siteConfigs) {
   const container = document.getElementById("siteList");
   container.textContent = "";
@@ -21,14 +50,16 @@ function renderSiteList(siteConfigs) {
 
     const details = document.createElement("details");
     const summary = document.createElement("summary");
-    summary.textContent = "Selectors";
+    summary.textContent = "Modules hidden";
     details.appendChild(summary);
     const ul = document.createElement("ul");
-    for (const selector of site.selectors) {
+    
+    // Get unique friendly names for this site's selectors
+    const moduleNames = [...new Set(site.selectors.map(getFriendlyName))];
+    
+    for (const name of moduleNames) {
       const li = document.createElement("li");
-      const code = document.createElement("code");
-      code.textContent = selector;
-      li.appendChild(code);
+      li.textContent = name;
       ul.appendChild(li);
     }
     details.appendChild(ul);
@@ -67,9 +98,9 @@ function renderFocusLog(hiddenCount, hiddenLog) {
     const row = document.createElement("div");
     row.className = "log-row";
     const time = new Date(entry.timestamp).toLocaleTimeString();
-    const code = document.createElement("code");
-    code.textContent = entry.selector;
-    row.append(`${time} · ${entry.domain} — removed ${entry.count} via `, code);
+    const nameSpan = document.createElement("strong");
+    nameSpan.textContent = getFriendlyName(entry.selector);
+    row.append(`${time} · ${entry.domain} — removed ${entry.count} `, nameSpan);
     list.appendChild(row);
   }
 }
