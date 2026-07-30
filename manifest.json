@@ -3,7 +3,7 @@
   "name": "Social Focus",
   "version": "1.0",
   "description": "Hides Stories, Reels, Shorts & Trending modules on Facebook, YouTube, Instagram & X. 100% local, no tracking.",
-  "permissions": ["storage", "scripting"],
+  "permissions": ["storage", "scripting", "alarms"],
   "host_permissions": [
     "*://*.facebook.com/*",
     "*://*.youtube.com/*",
